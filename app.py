@@ -10,7 +10,7 @@ DRUG_GROUPS = {
     "Other": [
         "clofazimine", "cycloserine", "terizidone", "ethionamide",
         "prothionamide", "delamanid", "amikacin", "capreomycin",
-        "kanamycin", "streptomycin", "p-aminosalicylic acid",
+        "kanamycin", "streptomycin", "para_aminosalicylic_acid",
         "imipenem", "meropenem", "rifabutin",
     ],
 }
@@ -78,7 +78,7 @@ def main():
             st.subheader(section)
             for drug in drugs:
                 selected[drug] = st.selectbox(
-                    drug.capitalize(), ["Any", "S", "M", "R"],
+                    ("p-Aminosalicylic acid" if drug == "para_aminosalicylic_acid" else drug.capitalize()), ["Any", "S", "M", "R"],
                     index=0, key=f"status_{drug}",
                     help="S: susceptible / low / very low; M: moderate; R: resistant / high / very high",
                     disabled=drug not in drug_columns,
